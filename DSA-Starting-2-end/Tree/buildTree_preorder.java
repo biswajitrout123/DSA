@@ -146,6 +146,17 @@ public class buildTree_preorder {
         return myHeight;
     }
 
+    public static int diameter(Node root) {
+        if (root == null) {
+            return 0;
+        }
+
+        int diam1 = diameter(root.left);
+        int diam2 = diameter(root.right);
+        int diam3 = heightTree(root.left) + heightTree(root.right) + 1;
+        return Math.max(diam3, Math.max(diam1, diam2));
+    }
+
     public static void main(String[] args) {
         int[] nodes = { 1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1 };
         BinaryTree tree = new BinaryTree();
@@ -171,6 +182,9 @@ public class buildTree_preorder {
         // System.out.println(sumOfNodes(root));
 
         // HEIGHT OF NODE
-        System.out.println(heightTree(root));
+        // System.out.println(heightTree(root));
+
+        // DIAMETER OF TREE
+        System.out.println(diameter(root));
     }
 }
