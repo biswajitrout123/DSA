@@ -133,6 +133,19 @@ public class buildTree_preorder {
         return leftSum + rightSum + root.data;
     }
 
+    public static int heightTree(Node root) {
+
+        if (root == null) {
+            return 0;
+        }
+        int leftHeight = heightTree(root.left);
+        int rightHeight = heightTree(root.right);
+
+        int myHeight = Math.max(leftHeight, rightHeight) + 1;
+
+        return myHeight;
+    }
+
     public static void main(String[] args) {
         int[] nodes = { 1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1 };
         BinaryTree tree = new BinaryTree();
@@ -155,6 +168,9 @@ public class buildTree_preorder {
         // System.out.println(countOfNodes(root));
 
         // SUM OF NODES
-        System.out.println(sumOfNodes(root));
+        // System.out.println(sumOfNodes(root));
+
+        // HEIGHT OF NODE
+        System.out.println(heightTree(root));
     }
 }
