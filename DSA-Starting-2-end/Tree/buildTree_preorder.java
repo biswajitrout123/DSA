@@ -106,10 +106,18 @@ public class buildTree_preorder {
                 }
             }
         }
+    }
+
+    public static int countOfNodes(Node root) {
 
         if (root == null) {
-            System.out.println();
+            return 0;
         }
+
+        int leftNodes = countOfNodes(root.left);
+        int rightNodes = countOfNodes(root.right);
+
+        return leftNodes + rightNodes + 1;
 
     }
 
@@ -129,6 +137,9 @@ public class buildTree_preorder {
         // postorder(root);
 
         // LEVEL ORDER TRAVERSAL
-        levelorder(root);
+        // levelorder(root);
+
+        // COUNT OF NODES
+        System.out.println(countOfNodes(root));
     }
 }
