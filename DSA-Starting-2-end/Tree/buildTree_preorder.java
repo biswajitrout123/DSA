@@ -1,5 +1,8 @@
 package Tree;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class buildTree_preorder {
     static class Node {
         int data;
@@ -52,11 +55,62 @@ public class buildTree_preorder {
             return;
         }
         // STEP - 1 : PRINT LEFT PART
-        // STEP - 2 : PRINT ROOT
-        // STEP - 3 : PRINT RIGHT PART
         inorder(root.left);
+
+        // STEP - 2 : PRINT ROOT
         System.out.print(root.data + " ");
+
+        // STEP - 3 : PRINT RIGHT PART
         inorder(root.right);
+    }
+
+    // POST ORDER - TRAVERSAL
+    public static void postorder(Node root) {
+        if (root == null) {
+            return;
+        }
+        // STEP - 1 : LEFT PART
+        postorder(root.left);
+        // ṢTEP - 2 : RIGHT PART
+        postorder(root.right);
+
+        // STEP - 3 : ROOT
+        System.out.print(root.data + " ");
+    }
+
+    // LEVEL ORDER TRAVERSAL
+    public static void levelorder(Node root) {
+        if (root == null) {
+            return;
+        }
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+        q.add(null);
+
+        while (!q.isEmpty()) {
+            Node currNode = q.remove();
+            if (currNode == null) {
+                System.out.println();
+                if (q.isEmpty()) {
+                    break;
+                } else {
+                    q.add(null);
+                }
+            } else {
+                System.out.print(currNode.data + " ");
+                if (currNode.left != null) {
+                    q.add(currNode.left);
+                }
+                if (currNode.right != null) {
+                    q.add(currNode.right);
+                }
+            }
+        }
+
+        if (root == null) {
+            System.out.println();
+        }
+
     }
 
     public static void main(String[] args) {
@@ -69,6 +123,12 @@ public class buildTree_preorder {
         // preorder(root);
 
         // INORDER CALL
-        inorder(root);
+        // inorder(root);
+
+        // POST ORDER CALL
+        // postorder(root);
+
+        // LEVEL ORDER TRAVERSAL
+        levelorder(root);
     }
 }
